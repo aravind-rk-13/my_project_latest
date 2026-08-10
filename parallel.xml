@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+<suite name="parallel" parallel="methods">
+<listeners>
+<listener class-name="report_generation.Listener"></listener></listeners>
+  <parameter name="browser" value="chrome"></parameter>
+  <test thread-count="5" name="Chrome Test">
+    <classes>
+      <!--<class name="test_script.Hometest"/>-->
+      <class name="test_script.Newstest">
+      <methods>
+      <exclude name="verifyResetInManageNews"></exclude>
+      </methods>
+      </class>
+      <!--<class name="test_script.Admintest"/>-->
+      <!--<class name="test_script.Logintest"/>-->
+    </classes>
+  </test> <!-- Test -->
+  
+  <parameter name="browser" value="firefox"></parameter>
+  <test thread-count="5" name="Firefox Test">
+    <classes>
+      <!--<class name="test_script.Hometest"/>-->
+      <class name="test_script.NewsTest">
+      <methods>
+      <exclude name="verifyResetInManageNews"></exclude>
+      </methods>
+      </class>
+      <!--<class name="test_script.Admintest"/>-->
+      <!--<class name="test_script.Logintest"/>-->
+    </classes>
+  </test>
+</suite> <!-- Suite -->

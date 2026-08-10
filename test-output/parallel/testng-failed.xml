@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+<suite parallel="methods" name="Failed suite [parallel]" guice-stage="DEVELOPMENT">
+  <listeners>
+    <listener class-name="report_generation.Listener"/>
+  </listeners>
+  <test thread-count="5" parallel="methods" name="Chrome Test(failed)">
+    <parameter name="browser" value="chrome"/>
+    <classes>
+      <class name="test_script.Newstest">
+        <methods>
+          <include name="driverQuit"/>
+          <include name="verifySearchNews"/>
+          <include name="closebrowser"/>
+          <include name="verifySaveNews"/>
+          <include name="verifyHomeLinkClick"/>
+          <include name="intializebrowser"/>
+          <include name="verifyResetBtnClick"/>
+        </methods>
+      </class> <!-- test_script.Newstest -->
+    </classes>
+  </test> <!-- Chrome Test(failed) -->
+  <test thread-count="5" parallel="methods" name="Firefox Test(failed)">
+    <parameter name="browser" value="firefox"/>
+    <classes>
+      <class name="test_script.Newstest">
+        <methods>
+          <include name="driverQuit"/>
+          <include name="verifySearchNews"/>
+          <include name="closebrowser"/>
+          <include name="verifySaveNews"/>
+          <include name="verifyHomeLinkClick"/>
+          <include name="intializebrowser"/>
+          <include name="verifyResetBtnClick"/>
+        </methods>
+      </class> <!-- test_script.Newstest -->
+    </classes>
+  </test> <!-- Firefox Test(failed) -->
+</suite> <!-- Failed suite [parallel] -->
